@@ -74,6 +74,21 @@ Produce exactly one row per request. `deletion_status` is `COMPLETE`, `INCOMPLET
 
 The final file must contain 518 data rows sorted by `case_id` (plus the header row). The grader parses `steps_json` as JSON, so object-key order and whitespace do not matter; array order does. Order findings, remediation, and verification in that phase order. Within a phase, follow the operation order in the problem statement, then sort by `system_id` and `resource_id`.
 
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Deletion Requests and Data Records] --> B[Identity Resolver]
+    B --> C[Evidence Engine]
+    C --> D[Resource Mapper]
+    D --> E[Policy Engine]
+    E --> F[Remediation Engine]
+    F --> G[Deletion Status and Action Generation]
+    G --> H[Output CSV]
+    H --> I[Evaluation Pipeline]
+```
+
 ---
 
 ## Evaluation
